@@ -1,0 +1,19 @@
+{
+    "accuracy": 80.77,
+    "precision": 81.02,
+    "recall": 80.73,
+    "f1_score": 80.87,
+    "total_reviews": 2730,
+    "training_samples": 2184,
+    "testing_samples": 546,
+    "confusion_matrix": [
+        [
+            219,
+            52
+        ],
+        [
+            53,
+            222
+        ]
+    ]
+}

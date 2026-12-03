@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Sentiment AI{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">
+                <i class="bi bi-robot"></i>
+            </div>
+            <div>
+                <h2>Sentiment<span>AI</span></h2>
+                <small>Customer Intelligence</small>
+            </div>
+        </div>
+
+        <div class="menu-label">MAIN MENU</div>
+
+        <nav class="navigation">
+
+            <a href="/dashboard"
+               class="nav-link {% if request.path == '/dashboard' or request.path == '/' %}active{% endif %}">
+                <i class="bi bi-grid-1x2"></i>
+                Dashboard
+            </a>
+
+            <a href="/analyze"
+               class="nav-link {% if request.path == '/analyze' %}active{% endif %}">
+                <i class="bi bi-chat-square-text"></i>
+                Analyze Review
+            </a>
+
+            <a href="/history"
+               class="nav-link {% if request.path == '/history' %}active{% endif %}">
+                <i class="bi bi-clock-history"></i>
+                Review History
+            </a>
+
+            <div class="menu-label">INSIGHTS</div>
+
+            <a href="/analytics"
+               class="nav-link {% if request.path == '/analytics' %}active{% endif %}">
+                <i class="bi bi-graph-up-arrow"></i>
+                Analytics
+            </a>
+
+            <a href="/reports"
+               class="nav-link {% if request.path == '/reports' %}active{% endif %}">
+                <i class="bi bi-file-earmark-bar-graph"></i>
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+            <div class="model-status">
+                <span class="status-dot"></span>
+                AI Model Active
+                <small>Logistic Regression</small>
+            </div>
+            <p>Customer Sentiment AI v1.0</p>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h3>{% block page_heading %}Dashboard{% endblock %}</h3>
+                <p>{% block page_subtitle %}Customer sentiment overview{% endblock %}</p>
+            </div>
+
+            <div class="topbar-right">
+                <div class="live-indicator">
+                    <span class="status-dot"></span>
+                    System Online
+                </div>
+
+                <div class="profile">
+                    <div class="avatar">AI</div>
+                    <div>
+                        <strong>Admin</strong>
+                        <small>Administrator</small>
+                    </div>
+                </div>
+            </div>
+
+        </header>
+
+        <section class="page-container">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>

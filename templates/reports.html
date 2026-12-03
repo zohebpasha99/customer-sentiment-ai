@@ -1,0 +1,57 @@
+
+{% extends "base.html" %}
+
+{% block title %}Reports | Sentiment AI{% endblock %}
+{% block page_heading %}Reports & Export{% endblock %}
+{% block page_subtitle %}Download your customer sentiment analysis results{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Customer Sentiment Reports</h2>
+    <p>Generate downloadable reports from your analyzed customer reviews.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-filetype-csv"></i></div>
+        <p>CSV Report</p>
+        <h2>CSV</h2>
+        <small>Spreadsheet compatible</small>
+        <button class="btn btn-primary" style="margin-top:20px"
+                onclick="exportCSV()">
+            <i class="bi bi-download"></i> Download CSV
+        </button>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-bar-chart"></i></div>
+        <p>Analysis Summary</p>
+        <h2>Live</h2>
+        <small>Current dashboard statistics</small>
+        <a href="/dashboard" class="btn btn-primary"
+           style="margin-top:20px">
+            View Dashboard
+        </a>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3>Report Information</h3>
+    <p class="muted" style="margin-top:15px">
+        Your CSV report includes review ID, customer review,
+        predicted sentiment, confidence, positive score,
+        negative score and analysis date.
+    </p>
+    <p class="muted" style="margin-top:10px">
+        Only reviews currently stored in your database will be included.
+    </p>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/reports.js') }}"></script>
+{% endblock %}

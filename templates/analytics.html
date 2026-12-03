@@ -1,0 +1,133 @@
+
+{% extends "base.html" %}
+
+{% block title %}Analytics | Sentiment AI{% endblock %}
+{% block page_heading %}AI Analytics{% endblock %}
+{% block page_subtitle %}Machine learning performance and customer insights{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Model Performance</h2>
+    <p>Evaluation results from your trained machine learning model.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="card stat-card">
+        <p>Model Accuracy</p>
+        <h2 id="accuracy">--</h2>
+        <small>Test dataset accuracy</small>
+    </div>
+
+    <div class="card stat-card">
+        <p>Precision</p>
+        <h2 id="precision">--</h2>
+        <small>Precision score</small>
+    </div>
+
+    <div class="card stat-card">
+        <p>Recall</p>
+        <h2 id="recall">--</h2>
+        <small>Recall score</small>
+    </div>
+
+    <div class="card stat-card">
+        <p>F1 Score</p>
+        <h2 id="f1">--</h2>
+        <small>F1 evaluation score</small>
+    </div>
+
+</div>
+
+<div class="card">
+    <h3>Model Information</h3>
+
+    <p class="muted" style="margin-top:20px">Algorithm</p>
+    <h3 id="algorithm">Loading...</h3>
+
+    <p class="muted" style="margin-top:20px">Feature Extraction</p>
+    <h3 id="features">Loading...</h3>
+
+    <p class="muted" style="margin-top:20px">Training Samples</p>
+    <h3 id="trainingSamples">--</h3>
+
+    <p class="muted" style="margin-top:20px">Testing Samples</p>
+    <h3 id="testingSamples">--</h3>
+</div>
+
+<div class="card">
+    <h3>Confusion Matrix</h3>
+    <p class="muted" style="margin:10px 0 20px">
+        Actual classes versus predicted classes.
+    </p>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Actual / Predicted</th>
+                    <th>Negative</th>
+                    <th>Positive</th>
+                </tr>
+            </thead>
+            <tbody id="confusionMatrix"></tbody>
+        </table>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+async function loadAnalytics() {
+    try {
+        const response = await fetch("/api/model-info");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+            throw new Error("Could not load model metrics");
+        }
+
+        const metrics = result.metrics;
+
+        document.getElementById("accuracy").textContent =
+            metrics.accuracy + "%";
+
+        document.getElementById("precision").textContent =
+            metrics.precision + "%";
+
+        document.getElementById("recall").textContent =
+            metrics.recall + "%";
+
+        document.getElementById("f1").textContent =
+            metrics.f1_score + "%";
+
+        document.getElementById("algorithm").textContent =
+            result.algorithm;
+
+        document.getElementById("features").textContent =
+            result.feature_extraction;
+
+        document.getElementById("trainingSamples").textContent =
+            metrics.training_samples;
+
+        document.getElementById("testingSamples").textContent =
+            metrics.testing_samples;
+
+        const matrix = metrics.confusion_matrix;
+
+        document.getElementById("confusionMatrix").innerHTML = `
+            <tr><td>Negative</td><td>${matrix[0][0]}</td><td>${matrix[0][1]}</td></tr>
+            <tr><td>Positive</td><td>${matrix[1][0]}</td><td>${matrix[1][1]}</td></tr>
+        `;
+
+    } catch (error) {
+        console.error(error);
+        document.getElementById("algorithm").textContent =
+            "Unable to load model information";
+    }
+}
+
+document.addEventListener("DOMContentLoaded", loadAnalytics);
+</script>
+{% endblock %}

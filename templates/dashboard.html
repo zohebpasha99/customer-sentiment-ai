@@ -1,0 +1,101 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Sentiment AI{% endblock %}
+{% block page_heading %}Dashboard Overview{% endblock %}
+{% block page_subtitle %}Monitor customer feedback and sentiment{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Welcome to Sentiment AI 👋</h2>
+    <p>Here's what's happening with your customer reviews.</p>
+</div>
+
+<div class="stats-grid">
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-chat-left-text"></i></div>
+        <p>Total Reviews Analyzed</p>
+        <h2 id="totalReviews">0</h2>
+        <small>All stored predictions</small>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-emoji-smile"></i></div>
+        <p>Positive Reviews</p>
+        <h2 class="green" id="positiveReviews">0</h2>
+        <small>Positive sentiment</small>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-emoji-frown"></i></div>
+        <p>Negative Reviews</p>
+        <h2 class="red" id="negativeReviews">0</h2>
+        <small>Negative sentiment</small>
+    </div>
+
+    <div class="card stat-card">
+        <div class="stat-icon"><i class="bi bi-bullseye"></i></div>
+        <p>Average Confidence</p>
+        <h2 id="averageConfidence">0%</h2>
+        <small>Across stored predictions</small>
+    </div>
+
+</div>
+
+<div class="charts-grid">
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Sentiment Distribution</h3>
+        </div>
+        <div class="chart-container">
+            <canvas id="sentimentChart"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-heading">
+            <h3>Customer Sentiment Overview</h3>
+        </div>
+        <div class="chart-container">
+            <canvas id="overviewChart"></canvas>
+        </div>
+    </div>
+
+</div>
+
+<div class="card">
+
+    <div class="card-heading">
+        <h3>Recent Customer Reviews</h3>
+        <a href="/history" class="btn btn-primary">View All</a>
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Customer Review</th>
+                    <th>Sentiment</th>
+                    <th>Confidence</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody id="recentReviews">
+                <tr>
+                    <td colspan="5">Loading reviews...</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+{% endblock %}

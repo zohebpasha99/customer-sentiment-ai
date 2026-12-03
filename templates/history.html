@@ -1,0 +1,50 @@
+
+{% extends "base.html" %}
+
+{% block title %}Review History | Sentiment AI{% endblock %}
+{% block page_heading %}Review History{% endblock %}
+{% block page_subtitle %}Manage all analyzed customer reviews{% endblock %}
+
+{% block content %}
+
+<div class="welcome">
+    <h2>Customer Review Records</h2>
+    <p>All predictions stored in your SQLite database.</p>
+</div>
+
+<div class="card">
+
+    <div class="card-heading">
+        <h3>All Analyzed Reviews</h3>
+        <input id="searchInput"
+               type="search"
+               placeholder="Search reviews..."
+               style="max-width:250px">
+    </div>
+
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Review</th>
+                    <th>Sentiment</th>
+                    <th>Confidence</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="historyTable">
+                <tr><td colspan="6">Loading...</td></tr>
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/history.js') }}"></script>
+{% endblock %}
